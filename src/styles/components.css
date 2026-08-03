@@ -1,0 +1,584 @@
+/*==================================================
+    TURNTABLE
+==================================================*/
+
+.turntable{
+
+    position:relative;
+
+    min-height:400px;
+
+    padding:30px;
+
+    border-radius:20px;
+
+    background:white;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+    margin-bottom:30px;
+
+    overflow:hidden;
+
+}
+/*==================================================
+    PLATTER
+==================================================*/
+
+.platter{
+
+    width:340px;
+
+    height:340px;
+
+    border-radius:50%;
+
+    background:#111;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    box-shadow:
+        inset 0 0 12px rgba(255,255,255,.05),
+        0 8px 18px rgba(0,0,0,.25);
+
+}
+
+/*==================================================
+    VINYL
+==================================================*/
+
+.vinyl{
+
+    position:relative;
+
+    width:300px;
+
+    height:300px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:
+        radial-gradient(circle,#1c1c1c 0%,#121212 75%,#080808 100%);
+
+    overflow:hidden;
+
+    box-shadow:
+        inset 0 0 4px rgba(255,255,255,.08),
+        inset 0 0 20px rgba(0,0,0,.45);
+
+}
+
+.vinyl::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:12px;
+
+    border-radius:50%;
+
+    background:
+        repeating-radial-gradient(
+
+            circle,
+
+            rgba(255,255,255,.05) 0px,
+
+            rgba(255,255,255,.05) 1px,
+
+            transparent 2px,
+
+            transparent 6px
+
+        );
+
+    opacity:.35;
+
+}
+
+.vinyl::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    border-radius:50%;
+
+    background:
+
+        radial-gradient(
+            circle at 30% 28%,
+            rgba(255,255,255,.18),
+            transparent 28%
+        ),
+
+        radial-gradient(
+            circle at 70% 72%,
+            rgba(255,255,255,.05),
+            transparent 35%
+        );
+
+    pointer-events:none;
+
+}
+
+/*==================================================
+    LABEL
+==================================================*/
+
+.label{
+
+    position:relative;
+
+    z-index:2;
+
+    width:105px;
+
+    height:105px;
+
+    border-radius:50%;
+
+    background:#4ba6d8;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+/*==================================================
+    SPINDLE
+==================================================*/
+
+.spindle{
+
+    width:10px;
+
+    height:10px;
+
+    border-radius:50%;
+
+    background:#d8d8d8;
+
+}
+
+/*==================================================
+    TONEARM
+==================================================*/
+
+.tonearm{
+
+    position:absolute;
+
+    top:45px;
+
+    right:110px;
+
+    width:190px;
+
+    height:220px;
+
+}
+
+/*----------------------------------*/
+/* CONTRAPESO */
+/*----------------------------------*/
+
+.counterweight{
+
+    position:absolute;
+
+    top:-4px;
+
+    right:-10px;
+
+    width:18px;
+
+    height:18px;
+
+    border-radius:50%;
+
+    background:#8c8c8c;
+
+    box-shadow:
+        inset -2px -2px 4px rgba(0,0,0,.25);
+
+}
+
+/*----------------------------------*/
+/* BASE */
+/*----------------------------------*/
+
+.tonearm-base{
+
+    position:absolute;
+
+    top:0;
+
+    right:0;
+
+    width:34px;
+
+    height:34px;
+
+    border-radius:50%;
+
+    background:#6f6f6f;
+
+    box-shadow:
+        inset -3px -3px 6px rgba(0,0,0,.30);
+
+    z-index:10;
+
+}
+
+/*----------------------------------*/
+/* BRAZO */
+/*----------------------------------*/
+
+.tonearm-arm{
+
+    position:absolute;
+
+    top:17px;
+
+    right:15px;
+
+    width:8px;
+
+    height:170px;
+
+    border-radius:20px;
+
+    background:linear-gradient(
+
+        to right,
+
+        #b7b7b7,
+
+        #ececec,
+
+        #a8a8a8
+
+    );
+
+    transform-origin:top center;
+
+    transform:rotate(28deg);
+
+}
+
+/*----------------------------------*/
+/* UNION */
+/*----------------------------------*/
+
+.tonearm-joint{
+
+    position:absolute;
+
+    bottom:20px;
+
+    left:-4px;
+
+    width:16px;
+
+    height:16px;
+
+    border-radius:50%;
+
+    background:#8b8b8b;
+
+}
+
+/*----------------------------------*/
+/* CAPSULA */
+/*----------------------------------*/
+
+.tonearm-head{
+
+    position:absolute;
+
+    bottom:-8px;
+
+    left:-8px;
+
+    width:22px;
+
+    height:30px;
+
+    border-radius:5px;
+
+    background:#202020;
+
+    box-shadow:
+        inset -2px -2px 5px rgba(255,255,255,.05);
+
+}
+
+/*----------------------------------*/
+/* AGUJA */
+/*----------------------------------*/
+
+.needle{
+
+    position:absolute;
+
+    bottom:-8px;
+
+    left:10px;
+
+    width:2px;
+
+    height:10px;
+
+    background:#dddddd;
+
+}
+
+/*==================================================
+    SONG INFO
+==================================================*/
+
+.song-info{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:30px;
+
+    padding:25px;
+
+    margin-bottom:30px;
+
+    border-radius:20px;
+
+    background:white;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+}
+
+.cover{
+
+    width:110px;
+
+    height:110px;
+
+    border-radius:14px;
+
+    background:#d8d8d8;
+
+    flex-shrink:0;
+
+}
+
+.song-details{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:8px;
+
+}
+
+.song-details h2{
+
+    font-size:26px;
+
+}
+
+.song-details p{
+
+    color:#555;
+
+}
+
+.song-details span{
+
+    color:#888;
+
+    font-size:14px;
+
+}
+
+/*==================================================
+    DISC COLLECTION
+==================================================*/
+
+.collection{
+
+    min-height:220px;
+
+    padding:35px;
+
+    border-radius:20px;
+
+    background:white;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:35px;
+
+    justify-items:center;
+
+    align-items:start;
+
+}
+
+/*==================================================
+    DISC
+==================================================*/
+
+.disc{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    gap:12px;
+
+    cursor:pointer;
+
+}
+
+.disc-vinyl{
+
+    width:90px;
+
+    height:90px;
+
+    border-radius:50%;
+
+    background:#111;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+.disc-label{
+
+    width:30px;
+
+    height:30px;
+
+    border-radius:50%;
+
+    background:#4ba6d8;
+
+}
+
+.disc h3{
+
+    font-size:14px;
+
+    text-align:center;
+
+}
+
+/*==================================================
+    DISC STATES
+==================================================*/
+
+.disc.unlocked{
+
+    opacity:1;
+
+}
+
+.disc.locked{
+
+    opacity:.65;
+
+}
+
+.disc.locked .disc-vinyl{
+
+    background:#3d3d3d;
+
+}
+
+.disc.locked h3{
+
+    color:#888;
+
+}
+
+/*==================================================
+    DISC HOVER
+==================================================*/
+
+.disc.unlocked{
+
+    transition:.25s;
+
+}
+
+.disc.unlocked:hover{
+
+    transform:translateY(-8px) scale(1.05);
+
+}
+
+.disc.unlocked:hover .disc-vinyl{
+
+    box-shadow:
+        0 12px 28px rgba(0,0,0,.30);
+
+}
+
+/*==================================================
+    DISC SELECTED
+==================================================*/
+
+.disc.selected{
+
+    transform:translateY(-8px);
+
+}
+
+.disc.selected .disc-vinyl{
+
+    box-shadow:
+        0 0 0 4px #f5c542,
+        0 12px 28px rgba(0,0,0,.30);
+
+}
+
+.disc.selected h3{
+
+    color:#f5c542;
+
+}
