@@ -49,7 +49,7 @@ async function showLetter(song) {
             document.querySelector(".letter-modal").remove();
 
             // ¿Es la última canción?
-            if (song.id === 1) {
+            if (song.id === songs.length) {
 
                 journeyCompleted = true;
 
