@@ -285,6 +285,14 @@
 
     transform-origin:top center;
 
+    transform:rotate(8deg);
+
+    transition:transform .9s ease;
+
+}
+
+.tonearm-arm.playing{
+
     transform:rotate(28deg);
 
 }
@@ -366,7 +374,7 @@
 
     align-items:center;
 
-    gap:30px;
+    gap:40px;
 
     padding:25px;
 
@@ -382,15 +390,23 @@
 
 .cover{
 
-    width:110px;
+    width:150px;
 
-    height:110px;
+    height:150px;
 
     border-radius:14px;
 
-    background:#d8d8d8;
+    object-fit:cover;
+
+    object-position:center;
 
     flex-shrink:0;
+
+    display:block;
+
+    background:#d8d8d8;
+
+    box-shadow:0 6px 15px rgba(0,0,0,.12);
 
 }
 
@@ -580,5 +596,278 @@
 .disc.selected h3{
 
     color:#f5c542;
+
+}
+
+/*==================================================
+    LETTER MODAL
+==================================================*/
+
+.letter-modal{
+
+    position:fixed;
+
+    inset:0;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:30px;
+
+    background:rgba(0,0,0,.65);
+
+    backdrop-filter:blur(8px);
+
+    z-index:9999;
+
+    animation:fadeIn .35s ease;
+
+}
+
+.letter-modal-content{
+
+    width:min(720px,95vw);
+
+    max-height:85vh;
+
+    overflow-y:auto;
+
+    padding:35px;
+
+    border-radius:22px;
+
+    background:white;
+
+    box-shadow:0 20px 60px rgba(0,0,0,.35);
+
+    animation:scaleIn .35s ease;
+
+}
+
+.letter-modal-content h2{
+
+    text-align:center;
+
+    font-size:30px;
+
+    margin-bottom:25px;
+
+}
+
+.letter-modal-text{
+
+    white-space:pre-wrap;
+
+    word-break:break-word;
+
+    overflow-wrap:anywhere;
+
+    font-family:inherit;
+
+    font-size:17px;
+
+    line-height:1.9;
+
+    color:#444;
+
+    margin-bottom:30px;
+
+}
+
+.letter-close{
+
+    width:100%;
+
+    padding:14px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#4ba6d8;
+
+    color:white;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+.letter-close:hover{
+
+    background:#3797cb;
+
+}
+
+/*==================================================
+    SCROLL
+==================================================*/
+
+.letter-modal-content::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+.letter-modal-content::-webkit-scrollbar-thumb{
+
+    background:#c7c7c7;
+
+    border-radius:20px;
+
+}
+
+/*==================================================
+    ANIMATIONS
+==================================================*/
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+    }
+
+    to{
+
+        opacity:1;
+
+    }
+
+}
+
+@keyframes scaleIn{
+
+    from{
+
+        opacity:0;
+
+        transform:scale(.92);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:scale(1);
+
+    }
+
+}
+
+/*==================================================
+    VINYL ANIMATION
+==================================================*/
+
+.vinyl.spinning{
+
+    animation:spin 3s linear infinite;
+
+}
+
+.disc.selected .disc-vinyl{
+
+    animation:spin 3s linear infinite;
+
+}
+
+@keyframes spin{
+
+    from{
+
+        transform:rotate(0deg);
+
+    }
+
+    to{
+
+        transform:rotate(360deg);
+
+    }
+
+}
+/*==================================================
+    PLAYER CONTROLS
+==================================================*/
+
+.player-controls{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    margin:30px 0;
+
+}
+
+.player-buttons{
+
+    display:flex;
+
+    gap:20px;
+
+    padding:15px 25px;
+
+    border-radius:50px;
+
+    background:white;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.10);
+
+}
+
+.player-button{
+
+    width:58px;
+
+    height:58px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:#4ba6d8;
+
+    color:white;
+
+    font-size:22px;
+
+    cursor:pointer;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    transition:all .25s ease;
+
+    box-shadow:0 6px 15px rgba(0,0,0,.18);
+
+}
+
+.player-button:hover{
+
+    transform:translateY(-3px) scale(1.08);
+
+    background:#3797cb;
+
+}
+
+.player-button:active{
+
+    transform:scale(.95);
 
 }

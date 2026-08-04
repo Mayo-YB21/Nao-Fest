@@ -9,6 +9,68 @@ import { Hero } from "./components/Hero.js";
 import { Turntable } from "./components/Turntable.js";
 import { SongInfo } from "./components/SongInfo.js";
 import { DiskCollection } from "./components/DiskCollection.js";
+import { LetterModal } from "./components/LetterModal.js";
+import { PlayerControls } from "./components/PlayerControls.js";
+
+import { audioManager } from "./managers/AudioManager.js";
+
+/*==================================================
+    LETTER
+==================================================*/
+
+async function showLetter(song) {
+
+    try {
+
+        // Leer la carta
+        const response = await fetch(song.resources.letter);
+
+        const letter = await response.text();
+
+        // Mostrar modal
+        document.body.insertAdjacentHTML(
+            "beforeend",
+            LetterModal(letter)
+        );
+
+        // Botón cerrar
+        const closeButton = document.querySelector(".letter-close");
+
+        closeButton.addEventListener("click", () => {
+
+            // Cerrar modal
+            document.querySelector(".letter-modal").remove();
+
+            // Desbloquear siguiente canción
+            unlockNextSong(song.id);
+
+        });
+
+    } catch (error) {
+
+        console.error("No se pudo cargar la carta:", error);
+
+    }
+
+}
+
+/*==================================================
+    UNLOCK NEXT SONG
+==================================================*/
+
+function unlockNextSong(currentId) {
+
+    const nextSong = songs.find(song => song.id === currentId + 1);
+
+    if (nextSong) {
+
+        nextSong.unlocked = true;
+
+    }
+
+    render();
+
+}
 
 /*==================================================
     SELECT SONG
@@ -16,23 +78,28 @@ import { DiskCollection } from "./components/DiskCollection.js";
 
 function selectSong(id) {
 
-    // Buscar la canciÃ³n seleccionada
+    // Buscar la canción seleccionada
     const song = songs.find(song => song.id === id);
 
-    // Si no existe o estÃ¡ bloqueada, salir
+    // Si no existe o está bloqueada, salir
     if (!song || !song.unlocked) {
         return;
     }
 
-    // Quitar la selecciÃ³n de todas las canciones
+    // Quitar selección anterior
     songs.forEach(song => {
+
         song.selected = false;
+
     });
 
-    // Seleccionar la canciÃ³n elegida
+    // Seleccionar canción
     song.selected = true;
 
-    // Volver a dibujar la interfaz
+    // Reproducir audio
+    audioManager.play(song);
+
+    // Actualizar interfaz
     render();
 
 }
@@ -43,14 +110,16 @@ function selectSong(id) {
 
 function render() {
 
-    // Obtener la canciÃ³n seleccionada
+    // Obtener la canción seleccionada
     const currentSong = songs.find(song => song.selected);
 
     document.querySelector("#app").innerHTML = `
 
         ${Hero()}
 
-        ${Turntable()}
+        ${Turntable(audioManager.isPlaying())}
+
+        ${PlayerControls(audioManager.isPlaying())}
 
         ${SongInfo(currentSong)}
 
@@ -58,10 +127,18 @@ function render() {
 
     `;
 
-    // Buscar todos los discos
+    // Asociar eventos
+    bindDiscEvents();
+
+}
+/*==================================================
+    DISC EVENTS
+==================================================*/
+
+function bindDiscEvents() {
+
     const discs = document.querySelectorAll(".disc");
 
-    // Agregar evento de clic
     discs.forEach((disc) => {
 
         disc.addEventListener("click", () => {
@@ -74,4 +151,64 @@ function render() {
 
 }
 
-render();
+/*==================================================
+    PLAYER EVENTS
+==================================================*/
+
+function bindPlayerEvents() {
+
+    const playPauseButton = document.querySelector(".play-pause");
+
+    const stopButton = document.querySelector(".stop");
+
+    if (playPauseButton) {
+
+        playPauseButton.addEventListener("click", () => {
+
+            if (audioManager.isPlaying()) {
+
+                audioManager.pause();
+
+            } else {
+
+                audioManager.resume();
+
+            }
+
+            render();
+
+        });
+
+    }
+
+    if (stopButton) {
+
+        stopButton.addEventListener("click", () => {
+
+            audioManager.stop();
+
+            render();
+
+        });
+
+    }
+
+}
+
+/*==================================================
+    INIT
+==================================================*/
+
+function init() {
+
+    audioManager.setOnSongEnded((song) => {
+
+        showLetter(song);
+
+    });
+
+    render();
+
+}
+
+init();

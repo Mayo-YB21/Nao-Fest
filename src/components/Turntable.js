@@ -1,10 +1,11 @@
-export function Turntable() {
+export function Turntable(isPlaying = false) {
+
     return `
         <section class="turntable">
 
             <div class="platter">
 
-                <div class="vinyl">
+                <div class="vinyl ${isPlaying ? "spinning" : ""}">
 
                     <div class="label">
 
@@ -22,7 +23,7 @@ export function Turntable() {
 
                 <div class="tonearm-base"></div>
 
-                <div class="tonearm-arm">
+                <div class="tonearm-arm ${isPlaying ? "playing" : ""}">
 
                     <div class="tonearm-joint"></div>
 
@@ -38,4 +39,5 @@ export function Turntable() {
 
         </section>
     `;
+
 }
