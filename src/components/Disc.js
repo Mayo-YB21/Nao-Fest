@@ -16,7 +16,7 @@ export function Disc(song) {
 
                 <div class="disc-label">
 
-                    ${song.unlocked ? "" : "🔒"}
+                    ${song.unlocked ? "" : "🔏"}  
 
                 </div>
 

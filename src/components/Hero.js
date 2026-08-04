@@ -4,10 +4,10 @@ export function Hero() {
 
         <header class="hero">
 
-            <h1> Feliz cumpleaños Ashly Unid</h1>
+            <h1> Feliz cumpleaños a ti, te quiero con todo mi corazón. Asi que te dejo este pequeño regalo </h1>
 
             <p>
-                Espero que disfrutes este pequeño recorrido lleno de recuerdos.
+            Espero y lo disfrutes, lo hice para ti.
             </p>
 
         </header>

@@ -9,7 +9,7 @@ export function LetterModal(letter) {
 
             <div class="letter-modal-content">
 
-                <h2>💌 Una carta para ti</h2>
+                <h2> Toma esta carta para ti</h2>
 
                 <pre class="letter-modal-text">${letter}</pre>
 

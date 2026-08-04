@@ -11,8 +11,15 @@ import { SongInfo } from "./components/SongInfo.js";
 import { DiskCollection } from "./components/DiskCollection.js";
 import { LetterModal } from "./components/LetterModal.js";
 import { PlayerControls } from "./components/PlayerControls.js";
+import { FinalScreen } from "./components/FinalScreen.js";
 
 import { audioManager } from "./managers/AudioManager.js";
+import { PlayerController } from "./controllers/PlayerController.js";
+
+const playerController = new PlayerController(audioManager);
+
+// Indica si el recorrido ya terminó
+let journeyCompleted = false;
 
 /*==================================================
     LETTER
@@ -41,6 +48,17 @@ async function showLetter(song) {
             // Cerrar modal
             document.querySelector(".letter-modal").remove();
 
+            // ¿Es la última canción?
+            if (song.id === 1) {
+
+                journeyCompleted = true;
+
+                render();
+
+                return;
+
+            }
+
             // Desbloquear siguiente canción
             unlockNextSong(song.id);
 
@@ -68,6 +86,34 @@ function unlockNextSong(currentId) {
 
     }
 
+    render();
+
+}
+
+/*==================================================
+    RESTART JOURNEY
+==================================================*/
+
+function restartJourney() {
+
+    // Salir de la pantalla final
+    journeyCompleted = false;
+
+    // Detener cualquier audio
+    audioManager.stop();
+
+    // Reiniciar todas las canciones
+    songs.forEach((song, index) => {
+
+        song.selected = false;
+        song.unlocked = (index === 0);
+
+    });
+
+    // Volver a seleccionar la primera
+    songs[0].selected = true;
+
+    // Redibujar la interfaz
     render();
 
 }
@@ -110,6 +156,24 @@ function selectSong(id) {
 
 function render() {
 
+    // ¿Terminó el recorrido?
+    if (journeyCompleted) {
+
+        document.querySelector("#app").innerHTML = FinalScreen();
+
+        // Evento del botón de reinicio
+        const restartButton = document.querySelector(".restart-button");
+
+        if (restartButton) {
+
+            restartButton.addEventListener("click", restartJourney);
+
+        }
+
+        return;
+
+    }
+
     // Obtener la canción seleccionada
     const currentSong = songs.find(song => song.selected);
 
@@ -129,8 +193,10 @@ function render() {
 
     // Asociar eventos
     bindDiscEvents();
+    playerController.bindEvents();
 
 }
+
 /*==================================================
     DISC EVENTS
 ==================================================*/
@@ -148,50 +214,6 @@ function bindDiscEvents() {
         });
 
     });
-
-}
-
-/*==================================================
-    PLAYER EVENTS
-==================================================*/
-
-function bindPlayerEvents() {
-
-    const playPauseButton = document.querySelector(".play-pause");
-
-    const stopButton = document.querySelector(".stop");
-
-    if (playPauseButton) {
-
-        playPauseButton.addEventListener("click", () => {
-
-            if (audioManager.isPlaying()) {
-
-                audioManager.pause();
-
-            } else {
-
-                audioManager.resume();
-
-            }
-
-            render();
-
-        });
-
-    }
-
-    if (stopButton) {
-
-        stopButton.addEventListener("click", () => {
-
-            audioManager.stop();
-
-            render();
-
-        });
-
-    }
 
 }
 
