@@ -1,37 +1,83 @@
 export function SongInfo(song) {
 
     if (!song) {
-        return "";
+
+        return `
+            <section class="song-info">
+
+                <div class="song-info-empty">
+
+                    <p>
+                        Selecciona una canción
+                    </p>
+
+                </div>
+
+            </section>
+        `;
+
     }
 
     return `
-        <section class="song-info">
+        <section
+            class="song-info"
+            style="--song-color: ${song.color};"
+        >
 
-            <img
-                class="cover"
-                src="${song.resources.photo}"
-                alt="${song.title}"
-            />
+            <div class="song-header">
 
-            <div class="song-details">
+                <img
+                    class="song-cover"
+                    src="${song.resources.photo}"
+                    alt="Fotografía de ${song.title}"
+                >
 
-                <h2>${song.title}</h2>
+                <div class="song-details">
 
-                <p>
-                    <strong>Artista:</strong> ${song.artist}
-                </p>
+                    <p class="song-label">
+                        CANCIÓN
+                    </p>
 
-                <p>
-                    <strong>De:</strong> ${song.dedicatedBy}
-                </p>
+                    <h2 class="song-title">
+                        ${song.title}
+                    </h2>
 
-                <p>${song.message}</p>
+                    <p class="song-artist">
+                        ${song.artist}
+                    </p>
 
-                <span>${song.duration}</span>
+                    <p class="song-dedicated">
+                        Dedicada por ${song.dedicatedBy}
+                    </p>
+
+                    <p class="song-message">
+                        ${song.message}
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="song-lyrics">
+
+                <div class="lyrics-header">
+
+                    <span>
+                        LETRA
+                    </span>
+
+                </div>
+
+                <div class="lyrics-content">
+
+                    <p>
+                        La letra de esta canción aparecerá aquí.
+                    </p>
+
+                </div>
 
             </div>
 
         </section>
     `;
-
 }

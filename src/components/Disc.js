@@ -1,30 +1,39 @@
 export function Disc(song) {
 
-    const classes = [
-        "disc",
-        song.unlocked ? "unlocked" : "locked",
-        song.selected ? "selected" : null
-    ].filter(Boolean).join(" ");
-
     return `
-        <article
-            class="${classes}"
+        <button
+            class="disc"
+            type="button"
             data-id="${song.id}"
+            style="--disc-color: ${song.color};"
+            aria-label="Seleccionar ${song.title}"
         >
 
-            <div class="disc-vinyl">
+            <span class="disc-vinyl">
 
-                <div class="disc-label">
+                <span class="disc-grooves"></span>
 
-                    ${song.unlocked ? "" : "🔏"}  
+                <span class="disc-label">
 
-                </div>
+                    <span class="disc-center"></span>
 
-            </div>
+                </span>
 
-            <h3>${song.title}</h3>
+            </span>
 
-        </article>
+
+            <span class="disc-info">
+
+                <span class="disc-title">
+                    ${song.title}
+                </span>
+
+                <span class="disc-artist">
+                    ${song.artist}
+                </span>
+
+            </span>
+
+        </button>
     `;
-
 }

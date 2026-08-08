@@ -1,27 +1,144 @@
-body{
+/*==================================================
+    BODY
+==================================================*/
 
-    background:var(--bg);
+body {
 
-    font-family:Arial, Helvetica, sans-serif;
+    margin: 0;
 
-    color:var(--text);
+    background: var(--bg);
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    color: var(--text);
 
 }
 
-.app{
 
-    width:min(900px,95%);
+/*==================================================
+    APP
+==================================================*/
 
-    margin:auto;
+.app {
 
-    padding:40px 0;
+    width: min(1400px, 94%);
+
+    margin: 0 auto;
+
+    padding: 24px 0 40px;
 
 }
 
-.hero{
 
-    text-align:center;
+/*==================================================
+    TITULO
+==================================================*/
 
-    margin-bottom:40px;
+.hero {
+
+    text-align: center;
+
+    margin-bottom: 24px;
+
+}
+
+
+/*==================================================
+    CONTENIDO PRINCIPAL
+==================================================*/
+
+.main-player {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.15fr)
+        minmax(360px, .85fr);
+
+    gap: 24px;
+
+    align-items: stretch;
+
+}
+
+
+/*==================================================
+    COLUMNA IZQUIERDA
+==================================================*/
+
+.player-left {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 18px;
+
+}
+
+
+/*==================================================
+    COLUMNA DERECHA
+==================================================*/
+
+.player-right {
+
+    min-width: 0;
+
+}
+
+
+/*==================================================
+    SECCION DEL CARRUSEL
+==================================================*/
+
+.collection-section {
+
+    margin-top: 24px;
+
+}
+
+
+/*==================================================
+    RESPONSIVE
+==================================================*/
+
+@media (max-width: 900px) {
+
+    .app {
+
+        width: min(94%, 700px);
+
+    }
+
+    .main-player {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .app {
+
+        width: 92%;
+
+        padding-top: 16px;
+
+        padding-bottom: 24px;
+
+    }
+
+    .hero {
+
+        margin-bottom: 18px;
+
+    }
 
 }

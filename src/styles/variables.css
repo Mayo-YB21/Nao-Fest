@@ -1,13 +1,81 @@
-:root{
+:root {
 
-    --bg:#f5f5f5;
+    /*========================================
+        COLORES PRINCIPALES
+    ========================================*/
 
-    --card:#ffffff;
+    --bg: #f3f4f6;
 
-    --text:#222;
+    --card: #ffffff;
 
-    --primary:#5d5fef;
+    --text: #1f2937;
 
-    --radius:20px;
+    --text-soft: #6b7280;
+
+    --primary: #5d5fef;
+
+    --primary-hover: #4f46e5;
+
+    --border: #e5e7eb;
+
+
+    /*========================================
+        COLORES DEL REPRODUCTOR
+    ========================================*/
+
+    --player-bg: #ffffff;
+
+    --player-shadow:
+        0 12px 30px rgba(0, 0, 0, .08);
+
+
+    /*========================================
+        DISCO
+    ========================================*/
+
+    --vinyl-black: #111111;
+
+    --vinyl-dark: #1b1b1b;
+
+
+    /*========================================
+        ESPACIADO
+    ========================================*/
+
+    --space-xs: 6px;
+
+    --space-sm: 10px;
+
+    --space-md: 16px;
+
+    --space-lg: 24px;
+
+    --space-xl: 32px;
+
+    --space-xxl: 48px;
+
+
+    /*========================================
+        BORDES
+    ========================================*/
+
+    --radius-sm: 10px;
+
+    --radius-md: 16px;
+
+    --radius-lg: 24px;
+
+    --radius-xl: 30px;
+
+
+    /*========================================
+        TRANSICIONES
+    ========================================*/
+
+    --transition-fast: .2s ease;
+
+    --transition-normal: .35s ease;
+
+    --transition-slow: .6s ease;
 
 }
